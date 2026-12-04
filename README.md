@@ -36,6 +36,7 @@ trustee_guide/content.py   our content: duty structure, questions to ask, checkl
 trustee_guide/guide.py     corpus loading, citation validation, rendering, search
 trustee_guide/main.py      routes
 docs/scope.md              research and scope
+docs/community.md          scope: networking, trustee circles and mentoring (next idea)
 docs/decisions.md          decision log
 ```
 

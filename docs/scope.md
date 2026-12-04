@@ -78,6 +78,9 @@ A guide built for **one trustee at one charity**, made from two sources:
 | Charity packs contain personal data | Fictional data only today. In a real version, the pack stays private to the charity |
 | Wrong jurisdiction | E&W-only notice. Ask for the charity number up front, which also confirms the charity is on the E&W register |
 
+## Next idea: trustees meeting trustees
+Networking, peer groups ("trustee circles") and volunteer mentoring by experienced trustees. Scoped in `docs/community.md`: signpost existing networks first, then help partners run circles, and only then match mentors ourselves, which is when accounts and personal data arrive.
+
 ## How it connects to Supplier Check-Up
 Duties 4 and 5 (manage resources responsibly; act with reasonable care and skill) cover the **oversight of IT suppliers and cyber risk**. The trustee guide can link "questions to ask" for those duties straight into Supplier Check-Up's question bank. Both tools follow the same pattern: **official guidance, rewritten in plain English, always sourced, applied to your own charity.** Together they could form a small "trustee toolkit" for the demo.
 
