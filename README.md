@@ -16,6 +16,8 @@ New trustees get a pile of Charity Commission printouts and are left to work it 
 
 Anything we wrote ourselves (duty one-liners, questions, checklist wording) is labelled **"Our suggestion"** so it can't be mistaken for Commission guidance. This is guidance, not legal advice, and it covers England and Wales only.
 
+- **Slides** (`/slides`, linked in the menu): an 18-slide walkthrough of both apps, with diagrams and screenshots of the fictional demo data. Arrow keys to move, F for full screen. Built by the hack-day workspace's `slides/build.py`; the same file is in both apps.
+
 ## Run it
 ```bash
 uv run uvicorn trustee_guide.main:app --port 8078 --reload

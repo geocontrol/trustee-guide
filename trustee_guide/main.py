@@ -139,3 +139,10 @@ def cyber_incident(request: Request):
 @app.get("/sources")
 def sources(request: Request):
     return render(request, "sources.html")
+
+
+@app.get("/slides")
+def slides():
+    """Walkthrough deck for both apps. Built by the hack-day workspace's slides/build.py."""
+    from fastapi.responses import FileResponse
+    return FileResponse(HERE / "static" / "slides.html", media_type="text/html")
