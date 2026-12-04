@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}How it works · Trustee Guide{% endblock %}
+{% block content %}
+<h1>How the guide works</h1>
+<p class="lead">Where the words come from, how a question gets answered, and what's planned next. Solid boxes are built and running; dashed boxes marked <span class="tagp">PLANNED</span> are designed but not built.</p>
+
+<section class="how" id="content">
+  <h2>1. From GOV.UK to these pages</h2>
+  <figure class="card diagram">{{ d['content-pipeline'] }}</figure>
+  <details class="steps"><summary>The steps in words</summary>
+  <ol>
+    <li>A script fetches {{ publications }} Charity Commission publications from GOV.UK's public Content API.</li>
+    <li>It splits them into {{ sections }} sections, each with a stable ID such as <code>finances#manage-expenses-and-payments-to-trustees</code>, and saves them as a snapshot file. The guide works without an internet connection.</li>
+    <li>When the app starts, it checks that every section our own content links to still exists, so a refresh can't quietly break a link.</li>
+    <li>Pages mix <strong>our words</strong> (plain summaries, the checklist, the directory), always labelled as ours, with <strong>the Commission's words</strong>, quoted with a link to GOV.UK and the date it was last updated.</li>
+    <li><em>Planned:</em> a scheduled refresh that shows a person what changed before it goes live, and a warning on pages if the snapshot is more than 6 months old.</li>
+  </ol></details>
+</section>
+
+<section class="how" id="ask">
+  <h2>2. Asking a question</h2>
+  <figure class="card diagram">{{ d['ask-flow'] }}</figure>
+  <details class="steps" open><summary>The steps in words</summary>
+  <ol>
+    <li>You type a question. It's sent in the body of the request, not the page address, so it doesn't end up in server logs or your browser history. We never save it.</li>
+    <li>The guide sends Claude ({{ model }}, an AI model made by Anthropic) three things: our rules, all {{ sections }} sections of guidance as citable blocks, and your question. The guidance part is cached, so it's quick and cheap after the first question.</li>
+    <li>The rules say: answer only from the guidance, cite a section for every point, and if the guidance doesn't cover it, say so instead of guessing.</li>
+    <li>The guide maps each citation back to a section in its own snapshot, so a link can only ever point to guidance that exists. An answer with no citations isn't shown.</li>
+    <li>If it's covered, you see our AI summary, labelled as AI, with numbered links, and the Commission's own words underneath.</li>
+    <li>If it isn't, the guide says so and suggests asking your chair, with the sections that best match your words.</li>
+    <li>If written answers are switched off (no API key) or the service fails, you get those matching sections straight away. Keyword search always works.</li>
+  </ol></details>
+  <p class="small muted">Written answers here: <strong>{{ 'switched on' if qa_on else 'switched off' }}</strong>. Anthropic processes each question under its API terms to write the answer; what that means for retention is in <code>docs/retention.md</code>.</p>
+</section>
+
+<section class="how" id="community">
+  <h2>3. Trustees meeting trustees</h2>
+  <figure class="card diagram">{{ d['community'] }}</figure>
+  <details class="steps"><summary>The steps in words</summary>
+  <ol>
+    <li><strong>Built:</strong> <a href="/connect">a directory</a> of networks, peer groups and mentoring. No accounts and no personal data. Every listing shows when we checked it and flags itself after 6 months.</li>
+    <li><em>Planned:</em> trustee circles: 6 to 8 trustees from different charities meeting monthly. Partners such as local CVSs run them and hold the sign-ups; the guide supplies the format, using its six duties as themes.</li>
+    <li><em>Planned:</em> mentor matching. This needs accounts, so the audit log, login alerts, session timeouts and activity history all apply. Profiles stay masked until both people agree, and match records are deleted 12 months after a match ends.</li>
+  </ol></details>
+  <p class="small muted">The full scope, with research and risks, is in <code>docs/community.md</code>.</p>
+</section>
+
+<p class="small muted">Download the diagrams:
+  {% for name in d %}<a href="/static/diagrams/{{ name }}.svg">{{ name }}.svg</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>
+{% endblock %}

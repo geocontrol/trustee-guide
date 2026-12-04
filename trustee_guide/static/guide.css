@@ -47,3 +47,21 @@ mark { background: var(--warn-bg); color: inherit; padding: 0 2px; border-radius
 .talk h2 { margin-top: 0; font-size: 1.1rem; }
 .gap { margin-top: 28px; }
 .gap h2 { margin-top: 0; font-size: 1.1rem; }
+
+/* Q&A */
+.answer-card { border-left: 4px solid var(--brand, #1f5f5b); }
+.answer-text { white-space: pre-line; line-height: 1.6; }
+.ai-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; padding: 0 .4rem; border-radius: 999px; border: 1px solid currentColor; margin-left: .3rem; }
+sup .cn { text-decoration: none; font-size: .75rem; margin-left: .1rem; }
+ol.citations { padding-left: 1.4rem; }
+ol.citations li { margin-bottom: 1rem; }
+ol.citations li:target blockquote { outline: 2px solid var(--brand, #1f5f5b); }
+.notice { padding: .6rem .9rem; border-radius: 8px; background: var(--accent, #e9f2f1); }
+
+/* diagrams (same as Supplier Check-Up) */
+.tagp { font-size: .68rem; font-weight: 700; letter-spacing: .06em; color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn); border-radius: 9px; padding: 1px 7px; vertical-align: middle; }
+.diagram { margin: 12px 0; padding: 8px; overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.steps { margin: 8px 0 1.5rem; }
+.steps summary { cursor: pointer; color: var(--brand); font-weight: 600; }
+section.how { margin-bottom: 2rem; }

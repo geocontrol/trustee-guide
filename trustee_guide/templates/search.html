@@ -3,10 +3,11 @@
 {% block title %}Search · Trustee Guide{% endblock %}
 {% block content %}
 <h1>Search the guidance</h1>
-<form class="searchbar" action="/search">
-  <input name="q" value="{{ q }}" placeholder="e.g. expenses, conflicts of interest, annual return" aria-label="Search the guidance" autofocus>
+<form class="searchbar" method="post" action="/search">
+  <input name="q" maxlength="200" value="{{ q }}" placeholder="e.g. expenses, conflicts of interest, annual return" aria-label="Search the guidance" autofocus>
   <button class="btn">Search</button>
 </form>
+<p class="small muted">Your search isn't saved, and it isn't put in the page address. Want a written answer instead? <a href="/ask">Ask a question</a>.</p>
 {% if results is not none %}
   {% if results %}
   <p class="muted small">{{ results | length }} section{{ '' if results | length == 1 else 's' }} from the Charity Commission's guidance</p>

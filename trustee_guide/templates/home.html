@@ -7,10 +7,11 @@
   <p class="lead">Trustees are the people in charge of a charity. You and your fellow trustees share legal responsibility for it, including the parts you're not directly involved in. That can sound daunting, but the duties come down to six things.</p>
 </section>
 
-<form class="searchbar" action="/search">
-  <input name="q" placeholder="Search the guidance, e.g. “can I claim expenses?”" aria-label="Search the guidance">
-  <button class="btn">Search</button>
+<form class="searchbar" method="post" action="/ask">
+  <input name="q" maxlength="500" placeholder="Ask a question, e.g. “can I claim expenses?”" aria-label="Ask a question about being a trustee">
+  <button class="btn">Ask</button>
 </form>
+<p class="small muted">Answers come only from the Charity Commission's guidance, with links to the exact sections. Prefer keywords? <a href="/search">Search the guidance</a>.</p>
 
 <h2>Your six duties</h2>
 <div class="duties">

@@ -15,3 +15,8 @@
 | 11:27 | Checklist ticks in localStorage, no accounts | Per-trustee convenience; no personal data stored server-side |
 | 11:37 | Add the Commission's *Protect your charity from cyber crime* as an 11th source | Found while researching CAST. It ties cyber security to duty 4 in the regulator's own words: trustees can delegate it but stay responsible |
 | 11:37 | Quote that section in full on duty 4, next to the Supplier Check-Up link | The link between the two projects should come from the regulator, not from us |
+| 13:10 | Q&A sends the whole corpus (181 sections, ~28k tokens) as citable documents, cached; no retrieval step | Small enough to fit easily, so Claude sees all the guidance and nothing is missed by a bad search. Caching makes repeat questions cheap |
+| 13:10 | Citations come back as block positions, which we map to section IDs ourselves | A citation can only ever point to a section that exists in our snapshot. An answer with no citations isn't shown |
+| 13:10 | "Not covered" means "ask your chair" plus keyword results, never a best guess | A wrong confident answer about legal duties is worse than no answer |
+| 13:10 | Search and questions sent as POST, never stored or logged | Keeps anything personal out of URLs, logs and browser history (rule 1.2) |
+| 13:10 | `claude-opus-5-5`, medium effort, server-side refusal fallback on | Default model; fallback means a declined request is retried on another model rather than failing |

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Ask a question · Trustee Guide{% if flow %}
+<details class="steps"><summary>See how an answer is made</summary>
+  <figure class="card diagram">{{ flow }}</figure>
+</details>
+{% endif %}
+{% endblock %}
+{% block content %}
+<h1>Ask a question</h1>
+<p class="lead">Ask anything about being a trustee. The answer is written only from the Charity Commission's guidance, and every point links to the section it came from.</p>
+
+<form class="searchbar" method="post" action="/ask">
+  <input name="q" maxlength="{{ max_len }}" value="{{ q }}" placeholder="e.g. Can I be paid for being a trustee?" aria-label="Your question" {% if not answer %}autofocus{% endif %}>
+  <button class="btn">Ask</button>
+</form>
+<p class="small muted">Please don't include names or personal details. Your question isn't saved. It is sent to Anthropic, the company that makes the Claude AI model, to write the answer. <a href="/how-it-works#ask">How this works →</a></p>
+{% if not qa_on %}<p class="notice">Written answers are switched off on this copy of the guide, so you'll get matching sections of the guidance instead.</p>{% endif %}
+
+{% if answer %}
+  {% if answer.status == 'answered' %}
+  <section class="card answer-card" aria-labelledby="ans-h">
+    <p class="eyebrow" id="ans-h">Our AI summary of the guidance <span class="ai-tag">AI</span></p>
+    <div class="answer-text">
+      {% for text, nums in answer.parts %}{{ text }}{% for n in nums %}<sup><a class="cn" href="#c{{ n }}" aria-label="source {{ n }}">[{{ n }}]</a></sup>{% endfor %}{% endfor %}
+    </div>
+    <p class="small muted">Written by an AI from the guidance below. It can still get things wrong: check the Commission's own words before you act, and talk to your chair about anything specific to your charity.</p>
+  </section>
+  <h2>The Charity Commission's words</h2>
+  <ol class="citations">
+    {% for c in answer.citations %}
+    <li id="c{{ c.n }}">
+      <blockquote class="quoted">{{ c.quote }}</blockquote>
+      <p class="quoted-src"><a class="cite" href="{{ section_url(c.section_id) }}">{{ c.title }}</a> · {{ c.source_title }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <section class="card gap">
+    {% if answer.status == 'not_covered' %}
+    <h2>The guidance doesn't cover that, so ask your chair</h2>
+    <p>We only answer from the Charity Commission's guidance, and it doesn't answer this question clearly enough to say. Your chair, clerk or a fellow trustee is the best person to ask. For something legal or financial, they may suggest professional advice.</p>
+    {% else %}
+    <h2>We couldn't write an answer just now</h2>
+    <p>{{ answer.note }} Here are the parts of the guidance that match your words instead.</p>
+    {% endif %}
+  </section>
+  {% if results %}
+  <h2>Sections that might help</h2>
+  {% for r in results %}
+  <article class="result">
+    <h3><a href="{{ section_url(r.s.id) }}">{{ r.s.title }}</a></h3>
+    <p class="small muted">{{ source_short[r.s.source] }}</p>
+    <p>{{ r.snippet }}</p>
+  </article>
+  {% endfor %}
+  {% endif %}
+  {% endif %}
+{% endif %}
+{% if flow %}
+<details class="steps"><summary>See how an answer is made</summary>
+  <figure class="card diagram">{{ flow }}</figure>
+</details>
+{% endif %}
+{% endblock %}
