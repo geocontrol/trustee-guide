@@ -53,7 +53,8 @@ docs/retention.md          retention schedule
 - **The Charity Commission guidance** in `trustee_guide/corpus/guidance.json` is Crown copyright, reused under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The MIT licence doesn't apply to it. Anyone reusing it must keep the attribution: "Contains public sector information licensed under the Open Government Licence v3.0."
 
 ## Demo deployment (Vercel)
-A demo copy runs at **https://trustee-guide.vercel.app**, deployed 12:03, 4 Dec 2026. It is a demo instance, not a live service.
+A demo copy runs at **https://trustee-guide.vercel.app**, first deployed 12:03 and last redeployed 13:25, 4 Dec 2026. It is a demo instance, not a live service.
+- **Written answers are off on the demo:** no API key is set there, so "Ask a question" shows matching sections from search. Search and questions use POST there too.
 - **Locked:** Vercel Authentication covers every URL (`ssoProtection: all`), so only members of the Vercel team can open it. For anyone else, create a share link (`get_access_to_vercel_url` in the Vercel connector, or the Share button in the dashboard). Links expire after 23 hours.
 - **Deploy:** `npx vercel deploy --prod --env SUPPLIER_CHECKUP_URL=`. The empty `SUPPLIER_CHECKUP_URL` hides the link to Supplier Check-Up, which only runs locally.
 - **Uploads:** `.vercelignore` keeps `.venv/`, `docs/`, `.env*` and `.vercel/` out. `vercel link` writes a short-lived token to `.env.local`; it's git-ignored and must never be committed.
