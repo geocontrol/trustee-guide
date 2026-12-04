@@ -7,3 +7,6 @@ dependencies = [
     "jinja2>=3.1.6",
     "uvicorn>=0.55.0",
 ]
+
+[tool.vercel]
+entrypoint = "trustee_guide.main:app"

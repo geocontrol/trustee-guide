@@ -9,7 +9,8 @@ against the corpus at startup (see guide.validate).
 
 import os
 
-SUPPLIER_CHECKUP_URL = os.environ.get("SUPPLIER_CHECKUP_URL", "http://localhost:8077/guide")
+# Set to an empty string where Supplier Check-Up isn't reachable (e.g. the Vercel demo); the link is then hidden.
+SUPPLIER_CHECKUP_URL = os.environ.get("SUPPLIER_CHECKUP_URL", "http://localhost:8077/guide") or None
 
 DUTIES = [
     {

@@ -14,7 +14,7 @@
     <input type="checkbox" data-key="{{ key }}">
     <span>
       {{ text }}
-      <span class="refs">{% for sid in refs %}{{ cite(corpus.get(sid)) }}{% endfor %}{% if key == 'it' %}<a class="cite" href="{{ supplier_checkup_url }}">Supplier Check-Up · questions to ask</a>{% endif %}</span>
+      <span class="refs">{% for sid in refs %}{{ cite(corpus.get(sid)) }}{% endfor %}{% if key == 'it' and supplier_checkup_url %}<a class="cite" href="{{ supplier_checkup_url }}">Supplier Check-Up · questions to ask</a>{% endif %}</span>
     </span>
   </label>
   {% endfor %}
