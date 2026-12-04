@@ -38,3 +38,16 @@ trustee_guide/main.py      routes
 docs/scope.md              research and scope
 docs/decisions.md          decision log
 ```
+
+## Status against the service rules
+Rules: `../CLAUDE.md` (hack-day workspace). Status at 11:46, 4 Dec 2026:
+
+| Rule | Status | Note |
+|---|---|---|
+| 1 Retention schedule | partial | The only store is the corpus (public OGL guidance, no personal data). Needs a one-row `docs/retention.md` |
+| 1.1 Hard deletes | n/a | No user data is stored on the server |
+| 1.2 Log pruning | **gap** | Search terms appear in access-log URLs (`/search?q=…`), and a trustee could type something personal. Prune logs within 30 days, or stop logging query strings |
+| 1.3 Media and temp cleanup | n/a | No uploads. The ingester writes a `.tmp` file and renames it atomically |
+| 1.4 Data masking | ✓ | No personal data. Checklist ticks stay in the browser (localStorage) |
+| 1.5 Cold storage archiving | n/a | — |
+| 2.1–2.4 Audit log, login alerts, session timeouts, activity history | n/a for now | No accounts. **They become required** as soon as the planned chair/clerk view or charity-pack upload adds accounts. The planned Q&A must also follow 1.2 for logged questions |
