@@ -41,6 +41,10 @@ docs/community.md          scope: networking, trustee circles and mentoring (nex
 docs/decisions.md          decision log
 ```
 
+## Licence
+- **Our code and our own content** (duty summaries in our words, "questions to ask", the checklist wording and the "Find other trustees" listings): MIT, see `LICENSE`.
+- **The Charity Commission guidance** in `trustee_guide/corpus/guidance.json` is Crown copyright, reused under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The MIT licence doesn't apply to it. Anyone reusing it must keep the attribution: "Contains public sector information licensed under the Open Government Licence v3.0."
+
 ## Demo deployment (Vercel)
 A demo copy runs at **https://trustee-guide.vercel.app**, deployed 12:03, 4 Dec 2026. It is a demo instance, not a live service.
 - **Locked:** Vercel Authentication covers every URL (`ssoProtection: all`), so only members of the Vercel team can open it. For anyone else, create a share link (`get_access_to_vercel_url` in the Vercel connector, or the Share button in the dashboard). Links expire after 23 hours.
