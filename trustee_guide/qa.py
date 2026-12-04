@@ -26,7 +26,14 @@ from .guide import Corpus, render_text
 MODEL = "claude-opus-5-5"
 MAX_QUESTION = 500
 NOT_COVERED = "NOT_COVERED"
-RATE_LIMIT_PER_MIN = 20  # whole app: a cost guard for a public demo, not per person
+RATE_LIMIT_PER_MIN = 20
+# Shown on /ask so nobody has to type in a demo. The last one should get "ask your chair".
+EXAMPLES = [
+    "Can I be paid for being a trustee?",
+    "What should we do if our charity's email is hacked?",
+    "What happens if I miss board meetings?",
+    "What colour should our charity's logo be?",
+]  # whole app: a cost guard for a public demo, not per person
 
 SYSTEM = f"""You answer questions from new charity trustees in England and Wales.
 

@@ -4,15 +4,36 @@
   <figure class="card diagram">{{ flow }}</figure>
 </details>
 {% endif %}
+<script>
+// Show progress while the answer is written, and stop a second click sending the question twice.
+document.querySelectorAll("form.ask-form").forEach(function (f) {
+  f.addEventListener("submit", function () {
+    var w = document.getElementById("working");
+    if (w) w.hidden = false;
+    document.querySelectorAll("form.ask-form button").forEach(function (b) { b.disabled = true; });
+  });
+});
+</script>
 {% endblock %}
 {% block content %}
 <h1>Ask a question</h1>
 <p class="lead">Ask anything about being a trustee. The answer is written only from the Charity Commission's guidance, and every point links to the section it came from.</p>
 
-<form class="searchbar" method="post" action="/ask">
-  <input name="q" maxlength="{{ max_len }}" value="{{ q }}" placeholder="e.g. Can I be paid for being a trustee?" aria-label="Your question" {% if not answer %}autofocus{% endif %}>
+<form class="searchbar ask-form" method="post" action="/ask">
+  <input name="q" maxlength="{{ max_len }}" value="{{ q }}" placeholder="e.g. Can I be paid for being a trustee?" aria-label="Your question" required {% if not answer %}autofocus{% endif %}>
   <button class="btn">Ask</button>
 </form>
+{% if not answer %}
+<div class="examples" aria-label="Example questions">
+  <span class="small muted">Try:</span>
+  {% for ex in examples %}
+  <form class="ask-form" method="post" action="/ask"><input type="hidden" name="q" value="{{ ex }}"><button class="chip-q">{{ ex }}</button></form>
+  {% endfor %}
+</div>
+{% endif %}
+<p class="working" id="working" role="status" aria-live="polite" hidden>
+  <span class="spinner" aria-hidden="true"></span> Reading the Charity Commission's guidance… this usually takes about 10 seconds.
+</p>
 <p class="small muted">Please don't include names or personal details. Your question isn't saved. It is sent to Anthropic, the company that makes the Claude AI model, to write the answer. <a href="/how-it-works#ask">How this works →</a></p>
 {% if not qa_on %}<p class="notice">Written answers are switched off on this copy of the guide, so you'll get matching sections of the guidance instead.</p>{% endif %}
 

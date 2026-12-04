@@ -72,7 +72,7 @@ def search(request: Request, q: str = Form("")):
 @app.get("/ask")
 def ask_form(request: Request):
     return render(request, "ask.html", q="", answer=None, qa_on=qa.enabled(), max_len=qa.MAX_QUESTION,
-                  flow=diagrams().get("ask-flow"))
+                  flow=diagrams().get("ask-flow"), examples=qa.EXAMPLES)
 
 
 @app.post("/ask")
