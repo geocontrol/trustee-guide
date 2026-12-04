@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -66,6 +67,20 @@ def section(request: Request, source: str, anchor: str):
         raise HTTPException(404)
     prev, nxt = corpus.neighbours(sid)
     return render(request, "section.html", s=corpus.get(sid), src=corpus.sources[source], prev=prev, next=nxt)
+
+
+@app.get("/connect")
+def connect(request: Request, who: str = ""):
+    audiences = dict(content.AUDIENCES)
+    if who and who not in audiences:
+        raise HTTPException(404)
+    today = date.today()
+    entries = [
+        {**e, "age_days": (today - date.fromisoformat(e["checked"])).days}
+        for e in content.DIRECTORY if not who or who in e["audiences"]
+    ]
+    return render(request, "connect.html", entries=entries, who=who, audiences=content.AUDIENCES,
+                  stale_after=content.STALE_AFTER_DAYS)
 
 
 @app.get("/sources")

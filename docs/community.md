@@ -28,6 +28,8 @@ The guide shouldn't compete with the Association of Chairs, the Young Trustees M
 ## Three steps, in order of effort and risk
 
 ### Step 1. "Find your people": a directory (no personal data)
+> **Built as an example, 4 Dec 2026:** `/connect` with 5 entries, each checked against the provider's own pages that day. Not listed: Getting On Board, whose site refused automated checks. These checks corrected the search results: *Board Boost* costs £995 and runs for 3 months, Association of Chairs mentoring is for first-time chairs only, and NCVO's Trustees' Week page still shows 2025.
+
 - A page in the guide listing networks, peer groups and mentoring, filtered by **where you are**, **your charity's sector**, **your role** (new trustee, chair, treasurer, safeguarding lead) and **who it's for** (for example under-30s).
 - Each entry has: who runs it, what it offers, cost or membership, a link, and a **"last checked" date**, the same discipline as the guide's citations. Entries older than 6 months show "may be out of date".
 - **Moments in the guide:** each duty page gets a "Talk it through" box. Duty 4 (resources) points to finance mentoring, duty 6 to the Association of Chairs for chairs. The first-90-days checklist gains an item: *"Have a coffee with a trustee from another charity."*

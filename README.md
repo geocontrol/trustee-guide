@@ -8,6 +8,7 @@ New trustees get a pile of Charity Commission printouts and are left to work it 
 - **One page per duty:** the Commission's 2026 "at a glance" summary, questions to ask at your first board meeting, the full guidance, and related 5-minute guides.
 - **First 90 days checklist:** based on the Commission's welcome pack. Ticks are saved in the browser.
 - **Search** across all 181 sections of guidance.
+- **Find other trustees** (`/connect`): a small example directory of networks, peer groups and mentoring (Association of Chairs, Young Trustees Movement, WCVA, Reach Volunteering, Trustees' Week), filtered by who it's for. Each entry was checked against the provider's own pages and shows the date. It's flagged "may be out of date" after 6 months. Every duty page has a "Talk it through" box, and the checklist has a "coffee with a trustee from another charity" item. Scope: `docs/community.md`.
 - **Citations everywhere:** every quoted passage links to its section, then to GOV.UK, with its "last updated" date.
 
 Anything we wrote ourselves (duty one-liners, questions, checklist wording) is labelled **"Our suggestion"** so it can't be mistaken for Commission guidance. This is guidance, not legal advice, and it covers England and Wales only.

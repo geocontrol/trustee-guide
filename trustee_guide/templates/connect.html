@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Find other trustees · Trustee Guide{% endblock %}
+{% block content %}
+<h1>Find other trustees</h1>
+<p class="lead">You don't have to work it out alone. These organisations run networks, peer groups and mentoring where you can talk to trustees from other charities, people who've been where you are and have no stake in your board's decisions.</p>
+<p class="small muted">Descriptions are our own short summaries of each organisation's pages, written by the hack day team, with the date we checked. Always check the details with them.</p>
+
+<nav class="filters" aria-label="Filter by who it's for">
+  <a href="/connect"{% if not who %} aria-current="page"{% endif %}>Everything</a>
+  {% for key, label in audiences %}<a href="/connect?who={{ key }}"{% if who == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+
+{% for e in entries %}
+<article class="card listing" id="{{ e.key }}">
+  <p class="eyebrow">{{ e.kind }}</p>
+  <h2><a href="{{ e.url }}" rel="noopener">{{ e.name }}</a></h2>
+  <p>{{ e.offer }}</p>
+  <dl class="facts">
+    <dt>Who it's for</dt><dd>{{ e.who }}</dd>
+    <dt>Cost</dt><dd>{{ e.cost }}</dd>
+    <dt>Where</dt><dd>{{ e.where }}</dd>
+  </dl>
+  {% if e.links %}<p>{% for label, url in e.links %}<a href="{{ url }}" rel="noopener">{{ label }} →</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  <p class="small muted">
+    {% if e.age_days > stale_after %}<span class="stale">May be out of date</span>{% endif %}
+    Checked {{ e.checked }} against
+    {% for url in e.sources %}<a href="{{ url }}" rel="noopener">source {{ loop.index }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.
+  </p>
+</article>
+{% else %}
+<p>Nothing listed for this yet.</p>
+{% endfor %}
+
+<section class="card gap">
+  <h2>Nothing here fits?</h2>
+  <p>Many local councils for voluntary service (CVSs) run trustee networks or mentoring for their area. Ask yours. Your own chair may also be able to introduce you to a trustee from another charity for an informal coffee.</p>
+  <p class="small muted">This list is a hack-day example with a few checked entries, not a complete directory. Planned next steps, trustee circles and mentor matching, are in <code>docs/community.md</code>.</p>
+</section>
+{% endblock %}

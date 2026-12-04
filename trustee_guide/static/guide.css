@@ -33,3 +33,17 @@
 .result p { margin: 4px 0; }
 mark { background: var(--warn-bg); color: inherit; padding: 0 2px; border-radius: 3px; }
 .next-steps { align-items: start; }
+/* find other trustees */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.filters a { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 5px 14px; text-decoration: none; font-size: .92rem; }
+.filters a[aria-current] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); font-weight: 600; }
+.listing { margin: 14px 0; }
+.listing h2 { margin: 2px 0 6px; font-size: 1.2rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 10px 0; font-size: .94rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.stale { font-weight: 600; color: var(--warn); background: var(--warn-bg); border-radius: 99px; padding: 1px 8px; margin-right: 6px; }
+.talk { margin: 24px 0; border-left: 4px solid var(--brand); }
+.talk h2 { margin-top: 0; font-size: 1.1rem; }
+.gap { margin-top: 28px; }
+.gap h2 { margin-top: 0; font-size: 1.1rem; }

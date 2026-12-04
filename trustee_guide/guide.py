@@ -1,6 +1,7 @@
 """Load the guidance corpus, render its light markdown, and search it."""
 
 import json
+from datetime import date
 import re
 from dataclasses import dataclass
 from functools import cached_property
@@ -60,6 +61,11 @@ def validate(corpus: Corpus) -> None:
     for _, items in content.CHECKLIST:
         for _, _, refs in items:
             cited += refs
+    for e in content.DIRECTORY:  # every listing needs a date and https links, or it can't be trusted
+        date.fromisoformat(e["checked"])
+        for url in [e["url"], *e["sources"], *(u for _, u in e["links"])]:
+            if not url.startswith("https://"):
+                raise RuntimeError(f"Directory entry {e['key']} has a non-https link: {url}")
     missing = sorted({sid for sid in cited if sid not in corpus.sections})
     if missing:
         raise RuntimeError("Guide content cites sections missing from the corpus: " + ", ".join(missing))
