@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ s.heading }} · Trustee Guide{% endblock %}
+{% block content %}
+<p class="eyebrow">{{ src.title }}{% if s.parent %} › {{ s.parent }}{% endif %}</p>
+<h1>{{ s.heading }}</h1>
+<p class="small muted">Charity Commission · updated {{ src.public_updated_at[:10] }} · <a href="{{ s.url }}">Read on GOV.UK</a></p>
+<div class="quoted">{{ s.text | md }}</div>
+<nav class="pager">
+  {% if prev %}<a href="{{ section_url(prev.id) }}">← {{ prev.heading }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a href="{{ section_url(next.id) }}">{{ next.heading }} →</a>{% endif %}
+</nav>
+{% endblock %}

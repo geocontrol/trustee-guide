@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cite %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">For new charity trustees in England and Wales</p>
+  <h1>Welcome. Here's what being a trustee means, in about 5 minutes.</h1>
+  <p class="lead">Trustees are the people in charge of a charity. You and your fellow trustees share legal responsibility for it, including the parts you're not directly involved in. That can sound daunting, but the duties come down to six things.</p>
+</section>
+
+<form class="searchbar" action="/search">
+  <input name="q" placeholder="Search the guidance, e.g. “can I claim expenses?”" aria-label="Search the guidance">
+  <button class="btn">Search</button>
+</form>
+
+<h2>Your six duties</h2>
+<div class="duties">
+{% for d in duties %}
+  <a class="card duty-card" href="/duties/{{ d.n }}">
+    <span class="duty-n">{{ d.n }}</span>
+    <h3>{{ d.title }}</h3>
+    <p>{{ d.plain }}</p>
+  </a>
+{% endfor %}
+</div>
+
+<div class="grid2 next-steps">
+  <a class="card" href="/checklist">
+    <h3>Your first 90 days →</h3>
+    <p>A short checklist, from signing your eligibility declaration to knowing when the annual return is due.</p>
+  </a>
+  <div class="card">
+    <h3>In the Commission's words</h3>
+    {{ about.text | md }}
+    <p class="small">{{ cite(about) }}</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cite %}
+{% block title %}Search · Trustee Guide{% endblock %}
+{% block content %}
+<h1>Search the guidance</h1>
+<form class="searchbar" action="/search">
+  <input name="q" value="{{ q }}" placeholder="e.g. expenses, conflicts of interest, annual return" aria-label="Search the guidance" autofocus>
+  <button class="btn">Search</button>
+</form>
+{% if results is not none %}
+  {% if results %}
+  <p class="muted small">{{ results | length }} section{{ '' if results | length == 1 else 's' }} from the Charity Commission's guidance</p>
+  {% for r in results %}
+  <article class="result">
+    <h3><a href="{{ section_url(r.s.id) }}">{{ r.s.title }}</a></h3>
+    <p class="small muted">{{ source_short[r.s.source] }}</p>
+    <p>{{ r.snippet }}</p>
+  </article>
+  {% endfor %}
+  {% else %}
+  <p>Nothing in the guidance matches “{{ q }}”. Try different words, or ask your chair or clerk.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

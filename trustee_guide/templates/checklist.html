@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cite, ours %}
+{% block title %}First 90 days · Trustee Guide{% endblock %}
+{% block content %}
+<h1>Your first 90 days</h1>
+<p class="lead">A checklist for new trustees, based on the Charity Commission's welcome pack. Ticks are saved in this browser only.</p>
+<p class="small muted"><span id="progress">0</span> of {{ total }} done · Wording {{ ours() }}, each item links to its source.</p>
+
+{% for heading, items in groups %}
+<section class="check-group">
+  <h2>{{ heading }}</h2>
+  {% for key, text, refs in items %}
+  <label class="check">
+    <input type="checkbox" data-key="{{ key }}">
+    <span>
+      {{ text }}
+      <span class="refs">{% for sid in refs %}{{ cite(corpus.get(sid)) }}{% endfor %}{% if key == 'it' %}<a class="cite" href="{{ supplier_checkup_url }}">Supplier Check-Up · questions to ask</a>{% endif %}</span>
+    </span>
+  </label>
+  {% endfor %}
+</section>
+{% endfor %}
+
+<script>
+(() => {
+  const KEY = "trustee-guide-checklist";
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const boxes = [...document.querySelectorAll(".check input")];
+  const progress = document.getElementById("progress");
+  const update = () => { progress.textContent = boxes.filter(b => b.checked).length; };
+  boxes.forEach(b => {
+    b.checked = !!state[b.dataset.key];
+    b.addEventListener("change", () => {
+      state[b.dataset.key] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      update();
+    });
+  });
+  update();
+})();
+</script>
+{% endblock %}

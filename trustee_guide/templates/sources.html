@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sources · Trustee Guide{% endblock %}
+{% block content %}
+<h1>Sources</h1>
+<p class="lead">Everything quoted in this guide comes from these Charity Commission pages, taken from GOV.UK on {{ corpus.raw.fetched_at[:10] }}. The duty summaries, questions and checklist wording are our own, and are marked as such.</p>
+<table class="ev">
+  <thead><tr><th>Guidance</th><th>Last updated</th><th>Sections</th></tr></thead>
+  <tbody>
+  {% for src in corpus.raw.sources %}
+  <tr><td><a href="{{ src.url }}">{{ src.title }}</a></td><td>{{ src.public_updated_at[:10] }}</td><td>{{ src.sections }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="small muted">{{ corpus.raw.licence }}</p>
+{% endblock %}

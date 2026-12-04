@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Trustee Guide{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/guide.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Your first 90 days as a trustee</a>
+  <nav>
+    <a href="/checklist">Checklist</a>
+    <a href="/search">Search</a>
+    <a href="/sources">Sources</a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>
+  <p><strong>Guidance, not legal advice.</strong> Covers charities in England and Wales. Scotland: OSCR. Northern Ireland: CCNI.</p>
+  <p>Quoted guidance is from the Charity Commission, published on GOV.UK. {{ corpus.raw.licence }} Snapshot taken {{ corpus.raw.fetched_at[:10] }}.</p>
+  <p>Hack day prototype · Charity Tools Hack Day #1, Newspeak House.</p>
+</footer>
+</body>
+</html>

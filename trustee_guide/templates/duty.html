@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cite, quoted, ours %}
+{% block title %}Duty {{ d.n }}: {{ d.title }} · Trustee Guide{% endblock %}
+{% block content %}
+<p class="eyebrow"><a href="/">Your six duties</a> › Duty {{ d.n }} of 6</p>
+<h1>{{ d.title }}</h1>
+<p class="lead">{{ d.plain }}</p>
+
+{{ quoted(summary, "What this means, from the Charity Commission") }}
+
+<section class="ask card">
+  <h2>Questions to ask at your first board meeting {{ ours() }}</h2>
+  <ol>{% for q in d.ask %}<li>{{ q }}</li>{% endfor %}</ol>
+  {% if d.supplier_checkup %}
+  <p class="small">Looking after IT and data is part of this duty. <a href="{{ supplier_checkup_url }}">Supplier Check-Up</a> has plain-English questions to ask your IT provider, with what a good answer and a red flag look like.</p>
+  {% endif %}
+</section>
+
+<h2>Read more</h2>
+<details class="more">
+  <summary>The full guidance on this duty <span class="muted">({{ detail.words + children | sum(attribute='words') }} words)</span></summary>
+  {{ quoted(detail) }}
+  {% for c in children %}
+    <h3>{{ c.heading }}</h3>
+    {{ c.text | md }}
+    <p class="quoted-src small">{{ cite(c) }} · <a href="{{ c.url }}">GOV.UK</a></p>
+  {% endfor %}
+</details>
+
+<h3>Related 5-minute guides</h3>
+<ul class="related">
+{% for r in related %}<li>{{ cite(r) }}</li>{% endfor %}
+</ul>
+
+<nav class="pager">
+  {% if prev %}<a href="/duties/{{ prev.n }}">← Duty {{ prev.n }}: {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a href="/duties/{{ next.n }}">Duty {{ next.n }}: {{ next.title }} →</a>{% else %}<a href="/checklist">Your first 90 days →</a>{% endif %}
+</nav>
+{% endblock %}

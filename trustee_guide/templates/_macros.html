@@ -1,0 +1,15 @@
+{% macro cite(s) -%}
+<a class="cite" href="{{ section_url(s.id) }}" title="{{ s.title }}">{{ source_short[s.source] }} · {{ s.heading }}</a>
+{%- endmacro %}
+
+{% macro quoted(s, label="From the Charity Commission") -%}
+<div class="quoted">
+  <p class="quoted-label">{{ label }}</p>
+  {{ s.text | md }}
+  <p class="quoted-src">{{ cite(s) }} · <a href="{{ s.url }}">GOV.UK</a> · updated {{ corpus.sources[s.source].public_updated_at[:10] }}</p>
+</div>
+{%- endmacro %}
+
+{% macro ours() -%}
+<span class="ours" title="Written by the hack day team, not the Charity Commission">Our suggestion</span>
+{%- endmacro %}
