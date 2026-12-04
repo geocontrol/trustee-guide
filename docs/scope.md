@@ -1,6 +1,6 @@
 # Scope: Trustee Onboarding Guide
 
-*Starter challenge, Table A (contact on the sheet: the pitcher). Researched and scoped at 11:15 on 4 Dec 2026.*
+*Starter challenge, Table A (pitched in the room by a charity contact). Researched and scoped at 11:15 on 4 Dec 2026.*
 
 ## The problem (from the challenge sheet and the room)
 New trustees get a pack of Charity Commission printouts plus background on the charity. It's hard to take in, and hard to come back to once the role has started. The ask: **a short, searchable guide that combines the Commission's guidance with the charity's own information**, usable from the first board meeting onwards.
@@ -84,7 +84,7 @@ Networking, peer groups ("trustee circles") and volunteer mentoring by experienc
 ## How it connects to Supplier Check-Up
 Duties 4 and 5 (manage resources responsibly; act with reasonable care and skill) cover the **oversight of IT suppliers and cyber risk**. The trustee guide can link "questions to ask" for those duties straight into Supplier Check-Up's question bank. Both tools follow the same pattern: **official guidance, rewritten in plain English, always sourced, applied to your own charity.** Together they could form a small "trustee toolkit" for the demo.
 
-## Questions for the pitcher (the pitcher)
+## Questions for the pitcher
 1. Who writes the pack today, the chair, a clerk or staff? Who would set the tool up?
 2. What do new trustees actually ask in their first months? Those questions are our test set.
 3. Is the main audience small volunteer-run charities, or ones with staff?
