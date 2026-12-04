@@ -64,7 +64,10 @@ DUTIES = [
         "summary": "cc3#manage-your-charitys-resources-responsibly",
         "detail": "cc3#s7",
         "related": ["finances#protect-your-charitys-money", "finances#set-a-budget-and-follow-it",
-                    "finances#manage-expenses-and-payments-to-trustees", "safeguarding#identify-and-manage-risks"],
+                    "finances#manage-expenses-and-payments-to-trustees", "safeguarding#identify-and-manage-risks",
+                    "cyber#reduce-the-risks-to-your-charity", "cyber#howtorespond"],
+        # the Commission ties cyber security to this duty explicitly
+        "cyber": "cyber#why-your-charity-is-at-risk-from-cyber-crime",
         "ask": [
             "What are our reserves, and do we have a reserves policy?",
             "What financial controls do we have? Who can authorise payments, and do they need two people?",
@@ -79,7 +82,7 @@ DUTIES = [
         "summary": "cc3#act-with-reasonable-care-and-skill",
         "detail": "cc3#act-with-reasonable-care-and-skill-1",
         "related": ["decisions#get-the-information-you-need", "decisions#consider-getting-advice",
-                    "decisions#plan-your-meetings"],
+                    "decisions#plan-your-meetings", "cyber#guidance-for-small-charities"],
         "ask": [
             "What skills does the board have, and what's missing?",
             "When do we take professional advice, and who decides?",
@@ -132,7 +135,9 @@ CHECKLIST = [
         ("register", "Check the Commission has been told you've joined as a trustee",
          ["welcome#what-charities-need-to-send-us", "reporting#charity-register-details-for-trustees-of-registered-charities-only"]),
         ("it", "Ask who looks after the charity's IT and data, and how the board knows it's done well",
-         ["cc3#s7"]),
+         ["cyber#why-your-charity-is-at-risk-from-cyber-crime", "cc3#s7"]),
+        ("cyberplan", "Check the charity has a plan for responding to a cyber attack, and knows who reports it",
+         ["cyber#howtorespond", "cyber#how-to-report-cyber-crime"]),
     ]),
 ]
 
@@ -147,4 +152,5 @@ SOURCE_SHORT = {
     "reporting": "5-minute guide: what to send the Commission",
     "safeguarding": "5-minute guide: safeguarding",
     "campaigning": "5-minute guide: campaigning",
+    "cyber": "Protect your charity from cyber crime",
 }

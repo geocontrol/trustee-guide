@@ -13,3 +13,5 @@
 | 11:27 | Label all of our own content "Our suggestion" | Clear line between Commission guidance and hack-team opinion |
 | 11:27 | Validate every cited id at startup | A corpus refresh must not silently break citations |
 | 11:27 | Checklist ticks in localStorage, no accounts | Per-trustee convenience; no personal data stored server-side |
+| 11:37 | Add the Commission's *Protect your charity from cyber crime* as an 11th source | Found while researching CAST. It ties cyber security to duty 4 in the regulator's own words: trustees can delegate it but stay responsible |
+| 11:37 | Quote that section in full on duty 4, next to the Supplier Check-Up link | The link between the two projects should come from the regulator, not from us |

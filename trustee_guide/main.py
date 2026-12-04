@@ -42,6 +42,7 @@ def duty(request: Request, n: int):
         detail=corpus.get(d["detail"]),
         children=corpus.children(d["detail"]),
         related=[corpus.get(sid) for sid in d["related"]],
+        cyber=corpus.get(d["cyber"]) if "cyber" in d else None,
         prev=content.DUTIES[n - 2] if n > 1 else None,
         next=content.DUTIES[n] if n < len(content.DUTIES) else None,
     )

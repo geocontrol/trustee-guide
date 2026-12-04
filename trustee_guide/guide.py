@@ -55,6 +55,8 @@ def validate(corpus: Corpus) -> None:
     cited = []
     for d in content.DUTIES:
         cited += [d["summary"], d["detail"], *d["related"]]
+        if "cyber" in d:
+            cited.append(d["cyber"])
     for _, items in content.CHECKLIST:
         for _, _, refs in items:
             cited += refs

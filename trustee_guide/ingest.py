@@ -37,6 +37,7 @@ SOURCES = {
     "reporting": "guidance/what-to-send-to-the-charity-commission-and-how-to-get-help",
     "safeguarding": "guidance/safeguarding-for-charities-and-trustees",
     "campaigning": "guidance/political-activity-and-campaigning-by-charities",
+    "cyber": "guidance/protect-your-charity-from-cyber-crime",
 }
 
 

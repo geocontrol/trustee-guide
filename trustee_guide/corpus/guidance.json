@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-04T11:24:53+00:00",
+  "fetched_at": "2026-12-04T11:35:30+00:00",
   "licence": "Contains public sector information licensed under the Open Government Licence v3.0.",
   "jurisdiction": "England and Wales",
   "sources": [
@@ -92,6 +92,15 @@
       "public_updated_at": "2022-10-12T00:00:00+01:00",
       "sections": 8,
       "words": 1063
+    },
+    {
+      "key": "cyber",
+      "title": "Protect your charity from cyber crime",
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime",
+      "document_type": "detailed_guide",
+      "public_updated_at": "2024-11-27T00:00:00+00:00",
+      "sections": 19,
+      "words": 1814
     }
   ],
   "sections": [
@@ -1876,6 +1885,215 @@
       "url": "https://www.gov.uk/guidance/political-activity-and-campaigning-by-charities#other-campaigning",
       "text": "Charities often take part in other campaigning that is not political activity. This type of campaigning must also further your charity’s purpose.\nIt could include educating the public or raising awareness on a particular issue. For example, a health charity could promote the benefits of a balanced diet.\nIt could also include making sure that existing policies and laws are followed, without seeking to change them. For example, a disability charity could campaign to make sure children get everything they are entitled to under existing laws.\nOften political activity and campaigning can be different parts of an ongoing focus on a particular issue or charitable purpose.\nMany of the rules that apply to carrying out political activity also apply to campaigning. You can find more information in our guidance on Campaigning and political activity.",
       "words": 134
+    },
+    {
+      "id": "cyber#intro",
+      "source": "cyber",
+      "heading": "Introduction",
+      "parent": null,
+      "title": "Introduction",
+      "level": 1,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime",
+      "text": "Contact the Report Fraud 24/7 helpline on 0300 123 2040 if you are experiencing a live cyber attack.\nThe helpline will help you to get essential advice and support.\nFind more information about how to respond to a cyber attack.",
+      "words": 40
+    },
+    {
+      "id": "cyber#what-is-cyber-crime",
+      "source": "cyber",
+      "heading": "What is cyber crime",
+      "parent": null,
+      "title": "What is cyber crime",
+      "level": 2,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#what-is-cyber-crime",
+      "text": "Cyber crime is any crime that uses computers or the internet.\nThis can include crimes such as fraud. For example, hacking into a computer to steal bank account details.\nOther cyber crimes are not for financial gain. For example, criminals can attack computer systems to disrupt services.\nThis guidance covers:\n- the most common types of cyber attacks\n- things you can do to protect your charity\nRead about how to protect your charity from fraud.",
+      "words": 76
+    },
+    {
+      "id": "cyber#why-your-charity-is-at-risk-from-cyber-crime",
+      "source": "cyber",
+      "heading": "Why your charity is at risk from cyber crime",
+      "parent": null,
+      "title": "Why your charity is at risk from cyber crime",
+      "level": 2,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#why-your-charity-is-at-risk-from-cyber-crime",
+      "text": "Like other organisations, charities have assets that criminals value such as money and sensitive data.\nMany charities use digital systems such as computers and the internet to, for example:\n- store sensitive data about employees, volunteers, donors and beneficiaries\n- use online banking\n- deliver online services\n- fundraise online\nThis makes them an attractive target for cyber crime.\nCyber attacks can have a huge impact on your charity. Your charity could lose money or sensitive data. Its reputation could also be damaged.\nBut there are simple measures you can put in place to protect your charity.\nYou and your fellow trustees must manage your charity’s resources responsibly by, for example:\n- being aware of the risks to your charity from cyber crime\n- taking reasonable steps to protect your charity from cyber crime\n- responding to cyber attacks properly to reduce the harm to your charity\nYou may be able to delegate cyber security to someone else at your charity, such as an IT team. But all the trustees remain responsible for making sure your charity is protected.",
+      "words": 179
+    },
+    {
+      "id": "cyber#types-of-cyber-crime",
+      "source": "cyber",
+      "heading": "Types of cyber crime",
+      "parent": null,
+      "title": "Types of cyber crime",
+      "level": 2,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#types-of-cyber-crime",
+      "text": "Find out more about the most common types of cyber attacks below.\nRemember, there are things you can do to reduce the risk to your charity from cyber crime.",
+      "words": 29
+    },
+    {
+      "id": "cyber#phishing",
+      "source": "cyber",
+      "heading": "Phishing",
+      "parent": "Types of cyber crime",
+      "title": "Types of cyber crime › Phishing",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#phishing",
+      "text": "Phishing is the most common type of cyber attack.\nCriminals trick victims to visit malicious websites. This is usually by tricking them into clicking a link in an email or text message. The criminal can then use the website to:\n- steal sensitive data such as bank details, usernames and passwords\n- install malicious software (‘malware’) onto your charity’s digital devices\nPhishing attacks can target specific people or organisations, including charities. For example, by pretending to be:\n- a real person such as a trustee, or\n- a real organisation such as your charity’s bank",
+      "words": 95
+    },
+    {
+      "id": "cyber#example",
+      "source": "cyber",
+      "heading": "Example",
+      "parent": "Types of cyber crime",
+      "title": "Types of cyber crime › Example",
+      "level": 4,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#example",
+      "text": "A charity employee gets an email that says it’s from the charity’s bank. The email says the charity’s account has been hacked. There is a link to click to update the charity’s bank account password.\nWhile the email looks real, the employee decides to call the bank to check the email is genuine. The bank confirms there are no issues with the charity’s bank account.\nThe employee realises they have been sent a phishing email. In line with the charity’s procedures, they report the email to Report Fraud and then delete it.",
+      "words": 92
+    },
+    {
+      "id": "cyber#impersonation",
+      "source": "cyber",
+      "heading": "Impersonation",
+      "parent": "Types of cyber crime",
+      "title": "Types of cyber crime › Impersonation",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#impersonation",
+      "text": "Be aware that criminals can pretend to be real charities online. For example, by setting up a fake website that looks like the website of a real charity.\nThe aim is to steal donations.\nThese are not direct cyber attacks, but you should be aware that criminals can steal money this way. You should report any suspicious websites claiming to be related to your charity to Report Fraud.",
+      "words": 68
+    },
+    {
+      "id": "cyber#malware",
+      "source": "cyber",
+      "heading": "Malware",
+      "parent": "Types of cyber crime",
+      "title": "Types of cyber crime › Malware",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#malware",
+      "text": "Malware is malicious computer software. Criminals infect digital devices with malware to:\n- steal sensitive data\n- overload devices with data\n- delete vital software\nA common type of malware is ransomware.\nCriminals use ransomware to stop you accessing the data on your digital devices. For example, by encrypting (locking) files on your computer. The attacker can then threaten to destroy or sell your data if you do not pay a ransom.\nThere are steps you can take to protect your charity from malware attacks.",
+      "words": 85
+    },
+    {
+      "id": "cyber#example-1",
+      "source": "cyber",
+      "heading": "Example",
+      "parent": "Types of cyber crime",
+      "title": "Types of cyber crime › Example",
+      "level": 4,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#example-1",
+      "text": "A trustee gets an email asking them to update the password for their charity email account. The trustee clicks the link, which takes them to a blank webpage. They close the page and delete the email.\nThe next day, the charity cannot access its online data. This includes bank details for the charity’s donors. Criminals used the blank webpage to install ransomware onto the trustee’s computer. Then they locked the charity’s data. The criminals threaten to sell the charity’s data online unless they pay a ransom. The charity reports the attack to Report Fraud and the police.",
+      "words": 97
+    },
+    {
+      "id": "cyber#reduce-the-risks-to-your-charity",
+      "source": "cyber",
+      "heading": "Reduce the risks to your charity",
+      "parent": null,
+      "title": "Reduce the risks to your charity",
+      "level": 2,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#reduce-the-risks-to-your-charity",
+      "text": "Make sure relevant people at your charity such as trustees, employees and volunteers:\n- know the risks from cyber crime\n- understand how to protect your charity from cyber crime, for example by knowing how to spot phishing emails\n- know what to do if your charity is a victim of cyber crime\nAs trustees, you should decide what your expectations are on preventing cyber crime and make sure these are met. Your expectations will depend on the size of your charity and the resources it has. For example:\n- the steps you expect trustees, employees and volunteers to take if they receive a phishing email\n- the cyber security training you expect trustees, employees and volunteers to complete to keep their knowledge and awareness up to date\nUse the resources below to help you identify:\n- the risks to your charity from cyber crime\n- the steps you can take to reduce the risks and protect your charity",
+      "words": 159
+    },
+    {
+      "id": "cyber#guidance-for-small-charities",
+      "source": "cyber",
+      "heading": "Guidance for small charities",
+      "parent": "Guidance and training for small charities",
+      "title": "Guidance and training for small charities › Guidance for small charities",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#guidance-for-small-charities",
+      "text": "The National Cyber Security Centre (NCSC) has produced the Cyber Action Toolkit. It has the basic information and tools you need to protect your charity.\nThe resources in the toolkit are free or low cost and easy to use. You can put them in place quickly. It can help you to:\n- protect your digital devices from common cyber attacks, such as phishing and malware\n- back up your charity’s data in case it is lost or stolen\nAs well as using the toolkit to help you take these practical steps, you can ask relevant people at your charity to read and use it, such as:\n- trustees\n- employees\n- volunteers\n- anyone else you think should use the guidance\nThis will help you to create a culture of cyber awareness in your charity.\nThe NCSC also has a specific guide about how to defend against malware and ransomware.",
+      "words": 150
+    },
+    {
+      "id": "cyber#training-for-small-charities",
+      "source": "cyber",
+      "heading": "Training for small charities",
+      "parent": "Guidance and training for small charities",
+      "title": "Guidance and training for small charities › Training for small charities",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#training-for-small-charities",
+      "text": "The NCSC has free online cyber security training for beginners. It’s easy to use and takes less than 30 minutes to complete.\nThe training has tips about how to prevent cyber crime, such as:\n- how to protect your charity from phishing attacks\n- how to set strong passwords, and why\n- how to keep your devices secure\nThe NCSC also has cyber attack exercises. These recreate common cyber attacks. You can use the exercises to practise your response to, for example, a phishing attack.\nYou can use these resources to:\n- understand the practical steps you can take to improve your charity’s cyber security\n- help people at your charity (such as trustees and employees) improve their knowledge",
+      "words": 119
+    },
+    {
+      "id": "cyber#guidance-for-medium-and-large-charities",
+      "source": "cyber",
+      "heading": "Guidance for medium and large charities",
+      "parent": "Guidance and training for medium and large charities",
+      "title": "Guidance and training for medium and large charities › Guidance for medium and large charities",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#guidance-for-medium-and-large-charities",
+      "text": "Medium and large charities may have:\n- more complex IT systems\n- a specific trustee, employee or team to manage their cyber security\nThese charities may want to start with the NCSC’s 10 Steps to Cyber Security. This technical guidance:\n- gives a summary of the NCSC’s advice for security professionals\n- breaks cyber security down into 10 manageable tasks. This makes it easier to put the measures in place\nThe NCSC has a cyber security toolkit for boards. The toolkit can help you and the other trustees to:\n- understand and discuss the risks to your charity from cyber crime\n- plan how you will respond to cyber attacks\nThe NCSC also has a specific guide about how to defend against malware and ransomware.",
+      "words": 125
+    },
+    {
+      "id": "cyber#training-for-medium-and-large-charities",
+      "source": "cyber",
+      "heading": "Training for medium and large charities",
+      "parent": "Guidance and training for medium and large charities",
+      "title": "Guidance and training for medium and large charities › Training for medium and large charities",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#training-for-medium-and-large-charities",
+      "text": "There are training courses that can help your charity prepare for, respond to, and recover from cyber security incidents. The NCSC has:\n- cyber governance training for boards\n- a list of other certified training courses",
+      "words": 36
+    },
+    {
+      "id": "cyber#services-and-tools-for-all-charities",
+      "source": "cyber",
+      "heading": "Services and tools for all charities",
+      "parent": "Cyber security services and tools",
+      "title": "Cyber security services and tools › Services and tools for all charities",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#services-and-tools-for-all-charities",
+      "text": "Charities can use a range of NCSC Active Cyber Defence tools. Most of these are free. These tools can help you protect your charity and include:\n- a tool that warns you if you are under attack, for example, from malware\n- a tool to help you protect your emails\n- a tool to help you protect any websites you have",
+      "words": 61
+    },
+    {
+      "id": "cyber#services-and-tools-for-small-charities",
+      "source": "cyber",
+      "heading": "Services and tools for small charities",
+      "parent": "Cyber security services and tools",
+      "title": "Cyber security services and tools › Services and tools for small charities",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#services-and-tools-for-small-charities",
+      "text": "If you are a small charity, you can check your cyber security with the NCSC’s free online service. It helps you to look for common weaknesses in, for example:\n- your emails\n- your website\n- the web browser you use\nIt will give you step-by-step guidance to help you fix cyber security issues.",
+      "words": 54
+    },
+    {
+      "id": "cyber#services-and-tools-for-medium-and-large-charities",
+      "source": "cyber",
+      "heading": "Services and tools for medium and large charities",
+      "parent": "Cyber security services and tools",
+      "title": "Cyber security services and tools › Services and tools for medium and large charities",
+      "level": 3,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#services-and-tools-for-medium-and-large-charities",
+      "text": "Use the Cyber Governance Code of Practice. It sets out actions you can take to protect your charity.\nYou can also join the NCSC Cyber Essentials Scheme to certify that your charity is cyber secure. The scheme can help you to:\n- understand your charity’s level of cyber security\n- protect your charity against the most common cyber attacks\n- show that you are serious about your charity’s cyber security",
+      "words": 70
+    },
+    {
+      "id": "cyber#howtorespond",
+      "source": "cyber",
+      "heading": "How to respond to a cyber attack",
+      "parent": null,
+      "title": "How to respond to a cyber attack",
+      "level": 2,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#howtorespond",
+      "text": "You should plan how your charity will respond to a cyber attack. This is so everyone knows what to do and when.\nYou can set this out in a policy or cyber attack action plan. Here are some tips to help you:\n- you should report all attacks to Report Fraud, even if they did not cause your charity any harm. Set out who has responsibility at your charity for doing this\n- you should act quickly – this will help you reduce the harm to your charity\n- your policy should say who needs to be informed about the attack, such as the chair\n- you should also keep a record of what happened, and when\nMake sure everyone knows how they should respond. You can encourage them to stay calm, not panic, and follow your charity’s procedures.\nIf your charity is harmed by a cyber attack, check how it happened. This will help you identify steps you can take to protect your charity in future.\nFind out more about how to respond to cyber attacks.",
+      "words": 177
+    },
+    {
+      "id": "cyber#how-to-report-cyber-crime",
+      "source": "cyber",
+      "heading": "How to report cyber crime",
+      "parent": null,
+      "title": "How to report cyber crime",
+      "level": 2,
+      "url": "https://www.gov.uk/guidance/protect-your-charity-from-cyber-crime#how-to-report-cyber-crime",
+      "text": "If your charity has been the victim of cyber crime, you should report the cyber attack to Report Fraud.\nReporting cyber crime is important because:\n- you can get advice and support to limit the damage of the attack on your charity\n- experts such as Report Fraud and the police can record and track the types of attacks criminals use\n- other charities can learn from attacks. This can help to prevent similar attacks in future\nYou may need to report a cyber attack to the Charity Commission. Read our guidance about how to report a serious incident to the Commission.",
+      "words": 102
     }
   ]
 }

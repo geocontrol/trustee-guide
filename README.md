@@ -7,7 +7,7 @@ New trustees get a pile of Charity Commission printouts and are left to work it 
 - **Start here:** what a trustee is and the six duties, each in a sentence.
 - **One page per duty:** the Commission's 2026 "at a glance" summary, questions to ask at your first board meeting, the full guidance, and related 5-minute guides.
 - **First 90 days checklist:** based on the Commission's welcome pack. Ticks are saved in the browser.
-- **Search** across all 162 sections of guidance.
+- **Search** across all 181 sections of guidance.
 - **Citations everywhere:** every quoted passage links to its section, then to GOV.UK, with its "last updated" date.
 
 Anything we wrote ourselves (duty one-liners, questions, checklist wording) is labelled **"Our suggestion"** so it can't be mistaken for Commission guidance. This is guidance, not legal advice, and it covers England and Wales only.
@@ -20,7 +20,7 @@ uv run uvicorn trustee_guide.main:app --port 8078 --reload
 Duties 4 and 5 link to Supplier Check-Up (sister repo). Set `SUPPLIER_CHECKUP_URL` if it isn't on `http://localhost:8077/guide`.
 
 ## The corpus
-`trustee_guide/corpus/guidance.json` is a committed snapshot of CC3, CC3a, the welcome pack and the seven 5-minute guides, taken from the GOV.UK Content API. It has 162 sections and about 20.6k words. Each section has a citation id (`cc3#act-in-your-charitys-best-interests`), a deep link and a last-updated date. To refresh it:
+`trustee_guide/corpus/guidance.json` is a committed snapshot of CC3, CC3a, the welcome pack, the seven 5-minute guides and *Protect your charity from cyber crime*, taken from the GOV.UK Content API. It has 181 sections and about 22.4k words. Each section has a citation id (`cc3#act-in-your-charitys-best-interests`), a deep link and a last-updated date. To refresh it:
 ```bash
 uv run python -m trustee_guide.ingest            # all-or-nothing: a failed fetch leaves the snapshot alone
 uv run python -m trustee_guide.ingest --dry-run
