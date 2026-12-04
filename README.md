@@ -39,14 +39,21 @@ docs/scope.md              research and scope
 docs/decisions.md          decision log
 ```
 
+## Demo deployment (Vercel)
+A demo copy runs at **https://trustee-guide.vercel.app**, deployed 12:03, 4 Dec 2026. It is a demo instance, not a live service.
+- **Locked:** Vercel Authentication covers every URL (`ssoProtection: all`), so only members of the Vercel team can open it. For anyone else, create a share link (`get_access_to_vercel_url` in the Vercel connector, or the Share button in the dashboard). Links expire after 23 hours.
+- **Deploy:** `npx vercel deploy --prod --env SUPPLIER_CHECKUP_URL=`. The empty `SUPPLIER_CHECKUP_URL` hides the link to Supplier Check-Up, which only runs locally.
+- **Uploads:** `.vercelignore` keeps `.venv/`, `docs/`, `.env*` and `.vercel/` out. `vercel link` writes a short-lived token to `.env.local`; it's git-ignored and must never be committed.
+- **Tear down after the event:** delete the project in the Vercel dashboard (Settings → Delete project), in line with retention rule 1.1.
+
 ## Status against the service rules
-Rules: `../CLAUDE.md` (hack-day workspace). Status at 11:46, 4 Dec 2026:
+Rules: `../CLAUDE.md` (hack-day workspace). Status at 12:03, 4 Dec 2026:
 
 | Rule | Status | Note |
 |---|---|---|
 | 1 Retention schedule | partial | The only store is the corpus (public OGL guidance, no personal data). Needs a one-row `docs/retention.md` |
 | 1.1 Hard deletes | n/a | No user data is stored on the server |
-| 1.2 Log pruning | **gap** | Search terms appear in access-log URLs (`/search?q=…`), and a trustee could type something personal. Prune logs within 30 days, or stop logging query strings |
+| 1.2 Log pruning | **gap** | Search terms appear in access-log URLs (`/search?q=…`), and a trustee could type something personal. On the Vercel demo they also land in Vercel's request logs, kept for Vercel's own retention period. Prune logs within 30 days, or move search to a POST so terms stay out of URLs |
 | 1.3 Media and temp cleanup | n/a | No uploads. The ingester writes a `.tmp` file and renames it atomically |
 | 1.4 Data masking | ✓ | No personal data. Checklist ticks stay in the browser (localStorage) |
 | 1.5 Cold storage archiving | n/a | — |
