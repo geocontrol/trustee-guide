@@ -25,6 +25,12 @@ Duties 4 and 5 link to Supplier Check-Up (sister repo).
 
 **Written answers (optional).** Put your key in `trustee-guide/.env` (git-ignored and Vercel-ignored), as one line: `ANTHROPIC_API_KEY=...`. Or export it, or sign in with `ant auth login`. Then restart the app. Without a key, "Ask a question" shows matching sections from search instead. The request uses `claude-opus-5-5` with server-side refusal fallback on, and caches the guidance part of the prompt. The guide caps itself at 20 questions a minute as a cost guard. Set `SUPPLIER_CHECKUP_URL` if it isn't on `http://localhost:8077/guide`.
 
+## Tests
+```bash
+uv run pytest -q
+```
+9 tests. They never call the Claude API: answers are faked, so tests are free and run offline. They check that every section is sent once, every ID our content cites exists, citations can only map to real sections, uncited answers become "ask your chair", model output can't inject HTML, search terms aren't read from URLs, and Ask falls back to search without a key.
+
 ## The corpus
 `trustee_guide/corpus/guidance.json` is a committed snapshot of CC3, CC3a, the welcome pack, the seven 5-minute guides and *Protect your charity from cyber crime*, taken from the GOV.UK Content API. It has 181 sections and about 22.4k words. Each section has a citation id (`cc3#act-in-your-charitys-best-interests`), a deep link and a last-updated date. To refresh it:
 ```bash
