@@ -12,6 +12,7 @@
   <h2>Questions to ask at your first board meeting {{ ours() }}</h2>
   <ol>{% for q in d.ask %}<li>{{ q }}</li>{% endfor %}</ol>
   {% if cyber %}{{ quoted(cyber, "Cyber security is part of this duty, from the Charity Commission") }}{% endif %}
+  {% if cyber %}<p><a class="btn" href="/cyber">Cyber security: the board's seven questions →</a> <a href="/cyber/incident">We've been attacked →</a></p>{% endif %}
   {% if d.supplier_checkup %}
   <p class="small">Looking after IT and data is part of this duty. {% if supplier_checkup_url %}<a href="{{ supplier_checkup_url }}">Supplier Check-Up</a>{% else %}Supplier Check-Up, a companion tool from the same hack day,{% endif %} has plain-English questions to ask your IT provider, with what a good answer and a red flag look like.</p>
   {% endif %}

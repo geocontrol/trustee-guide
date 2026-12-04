@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import quoted, cite, ours %}
+{% block title %}We've been attacked: the first 24 hours · Trustee Guide{% endblock %}
+{% block content %}
+<p class="eyebrow"><a href="/cyber">Cyber security: the board's job</a></p>
+<h1>We've been attacked: the first 24 hours</h1>
+<p class="lead">A hacked email account, a ransomware message, money sent to a fraudster. Stay calm, and work down this list. Acting quickly limits the harm.</p>
+
+<figure class="card diagram">{{ d['incident-flow'] }}</figure>
+
+<ol class="incident">
+{% for s in steps %}
+  <li class="card">
+    <p class="eyebrow">{{ s.when }}</p>
+    <h3>{{ s.step }}</h3>
+    <p>{{ s.detail }} {{ ours() }}</p>
+    {% if s.link %}<p><a href="{{ s.link[1] }}" rel="noopener">{{ s.link[0] }} ↗</a></p>{% endif %}
+    <p class="small">{% if s.outside %}This step comes from UK data protection law, not the Commission's trustee guidance, which points to the ICO: {% else %}What the Commission says: {% endif %}{% for sid in s.refs %}{{ cite(corpus.get(sid)) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </li>
+{% endfor %}
+</ol>
+
+{{ quoted(respond, "Plan it before you need it, from the Charity Commission") }}
+<p class="small muted">The steps are our summary, written by the hack day team, with the Commission's guidance linked under each one. This is not legal advice. If you're unsure, take advice, and talk to your chair.</p>
+{% endblock %}

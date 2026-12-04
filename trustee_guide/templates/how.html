@@ -45,6 +45,12 @@
   <p class="small muted">The full scope, with research and risks, is in <code>docs/community.md</code>.</p>
 </section>
 
+<section class="how" id="cyber">
+  <h2>4. Cyber security: who does what</h2>
+  <figure class="card diagram">{{ d['cyber-layers'] }}</figure>
+  <p>The board's questions and the "first 24 hours" steps are on <a href="/cyber">the cyber pages</a>. Your IT supplier's questions are in Supplier Check-Up. <em>Planned:</em> a self check-up for the charity's own day-to-day, and a one-page board report.</p>
+</section>
+
 <p class="small muted">Download the diagrams:
   {% for name in d %}<a href="/static/diagrams/{{ name }}.svg">{{ name }}.svg</a>{% if not loop.last %} · {% endif %}{% endfor %}
 </p>

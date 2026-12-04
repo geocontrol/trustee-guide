@@ -122,6 +122,20 @@ def how_it_works(request: Request):
                   publications=len(corpus.sources), qa_on=qa.enabled(), model=qa.MODEL)
 
 
+@app.get("/cyber")
+def cyber(request: Request):
+    groups = [(who, label, note, [q for q in content.CYBER_BOARD if q["who"] == who])
+              for who, (label, note) in content.CYBER_WHO.items()]
+    return render(request, "cyber.html", groups=groups, d=diagrams(),
+                  key=corpus.get("cyber#why-your-charity-is-at-risk-from-cyber-crime"))
+
+
+@app.get("/cyber/incident")
+def cyber_incident(request: Request):
+    return render(request, "incident.html", steps=content.CYBER_INCIDENT, d=diagrams(),
+                  respond=corpus.get("cyber#howtorespond"))
+
+
 @app.get("/sources")
 def sources(request: Request):
     return render(request, "sources.html")

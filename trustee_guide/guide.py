@@ -61,6 +61,8 @@ def validate(corpus: Corpus) -> None:
     for _, items in content.CHECKLIST:
         for _, _, refs in items:
             cited += refs
+    for item in [*content.CYBER_BOARD, *content.CYBER_INCIDENT]:
+        cited += item["refs"]
     for e in content.DIRECTORY:  # every listing needs a date and https links, or it can't be trusted
         date.fromisoformat(e["checked"])
         for url in [e["url"], *e["sources"], *(u for _, u in e["links"])]:

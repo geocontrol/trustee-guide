@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import quoted, cite, ours %}
+{% block title %}Cyber security: the board's job · Trustee Guide{% endblock %}
+{% block content %}
+<p class="eyebrow">Part of duty 4: manage your charity's resources responsibly</p>
+<h1>Cyber security: the board's job</h1>
+<p class="lead">You don't need to be technical. The board's job is to know the risks, decide what you expect, and check it's happening. Seven questions cover most of it.</p>
+<p><a class="btn" href="/cyber/incident">We've been attacked: the first 24 hours →</a></p>
+
+{{ quoted(key, "Why it's the board's job, from the Charity Commission") }}
+
+<h2>Who does what</h2>
+<p>Every cyber question belongs to someone. The board asks and checks. Your charity's people do the day-to-day. If a supplier runs your IT, they answer with evidence.</p>
+<figure class="card diagram">{{ d['cyber-layers'] }}</figure>
+<details class="steps"><summary>The diagram in words</summary>
+<ol>
+  <li><strong>The board</strong> owns cyber risk: who's responsible, the risk register, the attack plan. This page and the "first 24 hours" page. Built.</li>
+  <li><strong>Your charity</strong> does the day-to-day: training, checking payment requests, backups. Questions are below. A self check-up that records your answers is planned in Supplier Check-Up.</li>
+  <li><strong>Your IT supplier</strong>, if you have one, answers questions with evidence such as Cyber Essentials and restore tests. That's Supplier Check-Up, built.</li>
+  <li><em>Planned:</em> a one-page board report from Supplier Check-Up for trustees' papers, which brings the three together once a year.</li>
+</ol></details>
+
+{% for who, label, note, qs in groups %}
+<section class="cyber-group" id="{{ who }}">
+  <h2>{{ label }}</h2>
+  <p class="small muted">{{ note }}</p>
+  {% for q in qs %}
+  <article class="card cyber-q" id="{{ q.key }}">
+    <h3>{{ q.q }} {{ ours() }}</h3>
+    <dl class="facts">
+      <dt>A good answer</dt><dd>{{ q.good }}</dd>
+      <dt>A red flag</dt><dd>{{ q.red }}</dd>
+    </dl>
+    <p class="small">What the Commission says: {% for sid in q.refs %}{{ cite(corpus.get(sid)) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    {% if q.checkup %}<p class="small">{% if supplier_checkup_url %}<a href="{{ supplier_checkup_url }}">Ask them in Supplier Check-Up →</a>{% else %}Supplier Check-Up, a companion tool, has the questions to ask, with good answers and red flags.{% endif %}</p>{% endif %}
+    {% if q.incident %}<p class="small"><a href="/cyber/incident">What should the plan say? The first 24 hours →</a></p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+
+<p class="small muted">The questions, good answers and red flags are our suggestions, written by the hack day team from the Commission's guidance linked under each one. Free NCSC help for small charities is described in {{ cite(corpus.get("cyber#guidance-for-small-charities")) }}.</p>
+{% endblock %}

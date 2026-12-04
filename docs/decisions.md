@@ -20,3 +20,5 @@
 | 13:10 | "Not covered" means "ask your chair" plus keyword results, never a best guess | A wrong confident answer about legal duties is worse than no answer |
 | 13:10 | Search and questions sent as POST, never stored or logged | Keeps anything personal out of URLs, logs and browser history (rule 1.2) |
 | 13:10 | `claude-opus-5-5`, medium effort, server-side refusal fallback on | Default model; fallback means a declined request is retried on another model rather than failing |
+| 13:42 | Cyber Resilience Explainer as a shared content layer, not a third tool. Board and incident questions live here; supplier questions in Supplier Check-Up | Each question belongs to whoever acts on it: board, charity or supplier |
+| 13:42 | The ICO 72-hour step is marked as coming from UK data protection law, not the Commission | The Commission's trustee guidance doesn't state it; we must not imply it does |

@@ -189,9 +189,61 @@ def community() -> Diagram:
     return d
 
 
+def cyber_layers() -> Diagram:
+    d = Diagram("cyber-layers", 960, 350, "Cyber security: who does what, and which tool helps",
+                "Three columns. The board asks who is responsible, whether cyber is on the risk register and "
+                "whether there is an attack plan; the Trustee Guide's cyber pages cover this (built). Your charity "
+                "does the day-to-day: training, checking payment requests, backups; a self check-up in Supplier "
+                "Check-Up is planned. Your IT supplier shows evidence such as Cyber Essentials and restore tests; "
+                "Supplier Check-Up covers this (built). Planned: a one-page board report that brings the charity's "
+                "and the supplier's answers back to the board once a year.")
+    d.lanes(["The board", "Your charity", "Your IT supplier"])
+    d.box(30, 56, 260, 70, "Who's responsible? On the risk\nregister? Is there an attack plan?")
+    d.box(30, 146, 260, 60, "Trustee Guide: the board's\nquestions + first 24 hours", "ok")
+    d.box(350, 56, 260, 70, "Training, checking payment\nrequests, tested backups")
+    d.box(350, 146, 260, 60, "Self check-up in\nSupplier Check-Up", planned=True)
+    d.box(670, 56, 260, 70, "Cyber Essentials, restore\ntests, access, incidents")
+    d.box(670, 146, 260, 60, "Supplier Check-Up:\nask once, share the answers", "ok")
+    for x in (160, 480, 800):
+        d.arrow((x, 126), (x, 144), cls="edge tangle")
+    d.box(190, 262, 580, 60, "Board report: one page a year for trustees' papers", planned=True)
+    d.arrow((480, 206), (480, 260))
+    d.arrow((800, 206), (800, 292), (772, 292))
+    d.arrow((190, 292), (160, 292), (160, 208))
+    d.text(230, 245, "brings it back to the board", "lbl")
+    return d
+
+
+def incident_flow() -> Diagram:
+    d = Diagram("incident-flow", 960, 320, "We've been attacked: the first 24 hours",
+                "Straight away, stop the harm and tell the chair. The same day, report it to Report Fraud. "
+                "Promptly, decide whether it caused or could cause significant harm or loss; if so, report a serious "
+                "incident to the Charity Commission. If personal data was involved, the ICO usually needs telling "
+                "within 72 hours. Then tell staff, funders and donors as needed, and review how it happened. Keep a "
+                "record of what happened and when, from the start.")
+    for x, label in ((95, "Straight away"), (260, "Same day"), (450, "Promptly"), (660, "Within 72 hours"), (865, "Afterwards")):
+        d.text(x, 34, label, "t-muted")
+    d.box(20, 60, 150, 64, "Stop the harm,\ntell the chair", "warn")
+    d.arrow((170, 92), (188, 92))
+    d.box(190, 60, 140, 64, "Report it to\nReport Fraud")
+    d.arrow((330, 92), (363, 92))
+    d.diamond(450, 92, 170, 84, "Significant harm\nor loss?")
+    d.arrow((450, 134), (450, 168), label="yes", at=(470, 152))
+    d.box(375, 170, 150, 56, "Serious incident\nreport: Commission")
+    d.arrow((535, 92), (573, 92))
+    d.diamond(660, 92, 170, 84, "Personal data\ninvolved?")
+    d.arrow((660, 134), (660, 168), label="yes", at=(680, 152))
+    d.box(585, 170, 150, 56, "Tell the ICO\n(UK GDPR)")
+    d.arrow((745, 92), (788, 92))
+    d.box(790, 60, 150, 64, "Tell people, then\nreview and fix")
+    d.parts.append('<rect class="box quiet" x="20" y="252" width="920" height="40" rx="10"/>')
+    d.text(480, 272, "Throughout: keep a record of what happened, and when", "t-strong")
+    return d
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for make in (content_pipeline, ask_flow, community):
+    for make in (content_pipeline, ask_flow, community, cyber_layers, incident_flow):
         d = make()
         (OUT / f"{d.name}.svg").write_text(d.svg(), encoding="utf-8")
         print(f"wrote {d.name}.svg")
