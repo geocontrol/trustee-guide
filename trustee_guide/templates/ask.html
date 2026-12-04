@@ -21,7 +21,7 @@
   <section class="card answer-card" aria-labelledby="ans-h">
     <p class="eyebrow" id="ans-h">Our AI summary of the guidance <span class="ai-tag">AI</span></p>
     <div class="answer-text">
-      {% for text, nums in answer.parts %}{{ text }}{% for n in nums %}<sup><a class="cn" href="#c{{ n }}" aria-label="source {{ n }}">[{{ n }}]</a></sup>{% endfor %}{% endfor %}
+      {{ answer.html() }}
     </div>
     <p class="small muted">Written by an AI from the guidance below. It can still get things wrong: check the Commission's own words before you act, and talk to your chair about anything specific to your charity.</p>
   </section>

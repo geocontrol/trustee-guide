@@ -13,12 +13,15 @@ never stored or logged here. They are sent to Anthropic's API to be answered; se
 docs/retention.md for what that means.
 """
 import os
+import re
 import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .guide import Corpus
+from markupsafe import Markup
+
+from .guide import Corpus, render_text
 
 MODEL = "claude-opus-5-5"
 MAX_QUESTION = 500
@@ -51,6 +54,15 @@ class Answer:
     parts: list[tuple[str, list[int]]] = field(default_factory=list)  # (text, citation numbers)
     citations: list[Citation] = field(default_factory=list)
     note: str = ""
+
+    def html(self) -> Markup:
+        """Claude writes light markdown; render it with the guide's own renderer, then
+        turn citation markers into numbered links. render_text escapes everything,
+        so model output can't inject HTML."""
+        text = "".join(t + "".join(f"[[c{n}]]" for n in nums) for t, nums in self.parts)
+        out = re.sub(r"\[\[c(\d+)\]\]",
+                     r'<sup><a class="cn" href="#c\1" aria-label="source \1">[\1]</a></sup>', str(render_text(text)))
+        return Markup(out)
 
 
 def _load_dotenv() -> None:
